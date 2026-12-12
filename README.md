@@ -26,5 +26,9 @@ Nada se carga automáticamente. Este repo solo contiene código y documentación
 
 ## Estado
 
-El directorio local y el plan están preparados. La publicación en GitHub depende de que la conexión de GitHub esté disponible en Codex; gh auth status informó que la sesión local actual no es válida.
+El prototipo local de `mcp-memory-service` responde por MCP con bearer auth; el ciclo sintético guardar → buscar → borrar pasó contra el servicio. Codex CLI tiene una configuración MCP aislada en `.codex-local`, pero todavía no se completó la llamada de escritura desde el cliente: `codex exec` requiere una aprobación interactiva que ese modo no ofrece.
+
+El despliegue remoto está detenido: el VPS tiene 573 MB libres y 100% de uso, y `memory.davidmatos.lat` presenta el certificado genérico de Traefik. No se modificó Hermes. Falta liberar espacio con una acción aprobada, desplegar el hub, y verificar el intercambio bidireccional Codex ↔ Hermes.
+
+Este repo existe por ahora solo en `/Users/work/Desktop/private/universal-context`. El conector de GitHub permite leer repos, pero no crear uno; la CLI `gh` no tiene una sesión válida. No se ha publicado ni subido código a GitHub.
 

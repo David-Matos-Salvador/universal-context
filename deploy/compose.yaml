@@ -1,0 +1,43 @@
+services:
+  memory:
+    # Reviewed 2026-12-12: mcp-memory-service v13.3.0, linux/amd64 manifest digest.
+    image: ghcr.io/doobidoo/mcp-memory-service@sha256:b252e3bbcb650a36ae8ca1cc66a9c02848afb7c925f38495b174b2491ef6668d
+    restart: unless-stopped
+    environment:
+      MCP_MODE: http
+      MCP_HTTP_ENABLED: "true"
+      MCP_HTTP_HOST: "0.0.0.0"
+      MCP_HTTP_PORT: "8000"
+      MCP_API_KEY: ${MCP_API_KEY:?Create deploy/.env with a strong random value}
+      MCP_MEMORY_STORAGE_BACKEND: sqlite_vec
+      MCP_MEMORY_BASE_DIR: /data
+      MCP_MEMORY_SQLITE_PATH: /data/sqlite_vec.db
+      MCP_MEMORY_SQLITE_PRAGMAS: journal_mode=WAL,busy_timeout=15000
+      MCP_EMBEDDING_MODEL: paraphrase-multilingual-MiniLM-L12-v2
+      MCP_MEMORY_USE_ONNX: "true"
+      MCP_MDNS_ENABLED: "false"
+      MCP_QUALITY_SYSTEM_ENABLED: "false"
+    volumes:
+      - /data/universal-context:/data
+    expose:
+      - "8000"
+    networks:
+      - coolify
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.routers.universal-context-http.rule=Host(`memory.davidmatos.lat`)
+      - traefik.http.routers.universal-context-http.entrypoints=http
+      - traefik.http.routers.universal-context-http.middlewares=universal-context-https
+      - traefik.http.middlewares.universal-context-https.redirectscheme.scheme=https
+      - traefik.http.routers.universal-context-https.rule=Host(`memory.davidmatos.lat`)
+      - traefik.http.routers.universal-context-https.entrypoints=https
+      - traefik.http.routers.universal-context-https.tls=true
+      - traefik.http.routers.universal-context-https.tls.certresolver=letsencrypt
+      - traefik.http.routers.universal-context-https.service=universal-context
+      - traefik.http.services.universal-context.loadbalancer.server.port=8000
+
+networks:
+  coolify:
+    external: true
+
