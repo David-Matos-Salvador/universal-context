@@ -4,17 +4,18 @@ La configuración está en deploy/compose.yaml. Apunta al hub privado por HTTPS 
 
 ## Estado de despliegue (2026-12-12)
 
-- El VPS responde por SSH y conserva su red `coolify` y proxy Traefik.
-- El sistema raíz tiene solo 573 MB libres (100% usado). No desplegar ni descargar imágenes hasta liberar espacio de forma revisada; no ejecutar `docker prune` a ciegas.
-- `docker system df` informa 5.6 GB de caché de build reclamable; eliminar solo esa caché es el candidato de menor impacto, pero requiere aprobación porque se perdería y habría que reconstruirla. No se tocarán imágenes, volúmenes, contenedores ni logs.
-- Crear deploy/.env en el servidor con una clave aleatoria; no copiarla al repo ni al chat.
-- Confirmar que el servicio arranca en el puerto 8000, presenta /mcp y responde con autenticación.
-- No activar escritura desde Hermes hasta probar desde Codex con una memoria sintética.
+- Servicio activo en `https://memory.davidmatos.lat/mcp`, detrás de Traefik, con certificado Let's Encrypt y bearer auth.
+- La imagen `mcp-memory-service` v13.3.0 está fijada por digest; SQLite-vec y backups persisten en `/data/universal-context` en el VPS.
+- La caché BuildKit sin uso se limpió con autorización del usuario. No se limpiaron imágenes, volúmenes, contenedores ni logs.
+- Pruebas MCP autenticadas de inicialización, `memory_health`, guardar, búsqueda exacta y borrado pasaron. Solo se usó una nota sintética, eliminada después.
+- Codex tiene registrado el endpoint remoto y obtiene el bearer token mediante `deploy/codex_header_helper.py`; el secreto permanece en el archivo local ignorado `deploy/.env`.
+- Hermes `life` usa Streamable HTTP directo. Se instaló el extra MCP dentro del entorno virtual de ese perfil y `hermes mcp test` conecta y descubre 18 herramientas. No se reinició Hermes; `work` y `career` siguen desconectados.
+- La conexión y descubrimiento están verificados en ambos clientes. Falta verificar el ciclo completo con llamadas originadas dentro de Codex y Hermes.
 
 ## Clientes previstos
 
-- Codex: URL HTTPS del endpoint MCP y bearer token leído desde una variable de entorno local.
-- Hermes: endpoint MCP remoto con autenticación por header.
+- Codex: URL HTTPS del endpoint MCP y helper local que lee el bearer token desde el `.env` privado.
+- Hermes `life`: Streamable HTTP directo al mismo endpoint. Los perfiles `work` y `career` no se conectan en esta etapa.
 - ChatGPT web, Claude y otros: una etapa posterior, cuando se configure y verifique OAuth para clientes de navegador.
 
 ## Límites
@@ -29,6 +30,6 @@ La configuración está en deploy/compose.yaml. Apunta al hub privado por HTTPS 
 - `/mcp` acepta bearer auth; initialize y tools/list respondieron con 18 herramientas.
 - Sin bearer auth, `/mcp` devuelve HTTP 401.
 - `memory_store`, búsqueda exacta y borrado por hash funcionaron con una nota sintética, que se eliminó.
-- Codex CLI carga la configuración MCP aislada en `.codex-local`. La prueba de escritura desde `codex exec` pidió aprobación interactiva y fue cancelada; no se verificó aún una llamada de herramienta completada desde el cliente Codex.
-- El endpoint HTTPS aún no está listo; el dominio devuelve el certificado por defecto de Traefik.
+- La configuración global de Codex reporta el servidor habilitado y el helper devuelve la cabecera de autorización sin exponer el secreto.
+- Hermes `life` reporta conexión y 18 herramientas. Aún no hay una llamada de memoria completada desde una sesión/agente de Hermes o Codex.
 
