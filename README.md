@@ -15,7 +15,7 @@ Compartir una memoria en disco entre Codex y Hermes, alojada en infraestructura 
 
 ## Etapas
 
-1. **Prototipo privado:** despliegue aislado, memoria de prueba, conexión Codex ↔ servicio ↔ Hermes y verificación bidireccional.
+1. **Prototipo privado:** despliegue aislado, memoria de prueba y verificación bidireccional entre Codex y Hermes.
 2. **Alcances y replicación:** separar personal, proyectos y trabajo; probar sincronización con bases locales y hub propio.
 3. **Conectores:** agregar otras IAs y fuentes con captura explícita, exportaciones y permisos por fuente.
 4. **Portabilidad:** exportación legible, restauración, migración y borrado verificable.
@@ -26,9 +26,9 @@ Nada se carga automáticamente. Este repo solo contiene código y documentación
 
 ## Estado
 
-El prototipo local de `mcp-memory-service` responde por MCP con bearer auth; el ciclo sintético guardar → buscar → borrar pasó contra el servicio. Codex CLI tiene una configuración MCP aislada en `.codex-local`, pero todavía no se completó la llamada de escritura desde el cliente: `codex exec` requiere una aprobación interactiva que ese modo no ofrece.
+El servicio remoto está desplegado en `https://memory.example.invalid/mcp`, protegido por bearer auth y con TLS válido. El ciclo MCP sintético guardar → buscar → borrar pasó y el dato de prueba se eliminó. Codex está configurado para conectar con el helper local de cabecera; Hermes `life` conecta directamente por Streamable HTTP y descubre 18 herramientas. La conexión y el descubrimiento se verificaron en ambos clientes; aún falta completar una llamada de herramienta originada dentro de Codex y demostrar el intercambio bidireccional desde ambos agentes.
 
-El despliegue remoto está detenido: el VPS tiene 573 MB libres y 100% de uso, y `memory.davidmatos.lat` presenta el certificado genérico de Traefik. No se modificó Hermes. Falta liberar espacio con una acción aprobada, desplegar el hub, y verificar el intercambio bidireccional Codex ↔ Hermes.
+La caché BuildKit sin uso fue eliminada tras autorización expresa. El perfil personal `life` de Hermes es el único conectado; `work` y `career` no se modificaron ni se reiniciaron contenedores de Hermes.
 
-Este repo existe por ahora solo en `[local development path omitted]`. El conector de GitHub permite leer repos, pero no crear uno; la CLI `gh` no tiene una sesión válida. No se ha publicado ni subido código a GitHub.
+El repo local vive en `[local development path omitted]`. Después de revisar los archivos incluidos, se publicará como repositorio privado de GitHub; secretos, memoria y datos personales están excluidos.
 
