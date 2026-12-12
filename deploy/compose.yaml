@@ -12,6 +12,7 @@ services:
       MCP_MEMORY_STORAGE_BACKEND: sqlite_vec
       MCP_MEMORY_BASE_DIR: /data
       MCP_MEMORY_SQLITE_PATH: /data/sqlite_vec.db
+      MCP_MEMORY_BACKUPS_PATH: /data/backups
       MCP_MEMORY_SQLITE_PRAGMAS: journal_mode=WAL,busy_timeout=15000
       MCP_EMBEDDING_MODEL: paraphrase-multilingual-MiniLM-L12-v2
       MCP_MEMORY_USE_ONNX: "true"

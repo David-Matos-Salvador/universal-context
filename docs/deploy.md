@@ -1,6 +1,6 @@
 # Despliegue inicial en VPS
 
-La configuración está en deploy/compose.yaml. Apunta al hub privado por HTTPS en memory.davidmatos.lat y persiste SQLite-vec fuera del repo, en /data/universal-context.
+La configuración está en deploy/compose.yaml. Apunta al hub privado por HTTPS en memory.davidmatos.lat y persiste SQLite-vec y sus copias de seguridad fuera del repo, en /data/universal-context.
 
 ## Estado de despliegue (2026-12-12)
 
