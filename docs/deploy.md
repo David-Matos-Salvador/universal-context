@@ -2,10 +2,13 @@
 
 La configuración está en deploy/compose.yaml. Apunta al hub privado por HTTPS en memory.davidmatos.lat y persiste SQLite-vec y sus copias de seguridad fuera del repo, en /data/universal-context.
 
-## Estado de despliegue (2026-12-12)
+## Estado de despliegue (2026-12-13)
 
 - Servicio activo en `https://memory.davidmatos.lat/mcp`, detrás de Traefik, con certificado Let's Encrypt y bearer auth.
-- La imagen `mcp-memory-service` v13.3.0 está fijada por digest; SQLite-vec y backups persisten en `/data/universal-context` en el VPS.
+- Corrección pendiente: la imagen activa tiene etiqueta OCI `main`, revisión `bf23aec70ed517920b3f70e4031c82cffe9be1da` (creada el 2026-05-30) y paquete Python 10.70.3. No es el release v13.3.0 que afirmaba la versión anterior de este documento.
+- La build activa devuelve 404 para `/api/health/model` y `/api/sync/capabilities`; por eso el cliente híbrido local no puede usar el hub actual.
+- El manifiesto oficial de Docker Hub para v13.3.0 es `sha256:f5f3512aca326733bb62958fb7e275d44777472a0e087850b73c1631705fa56f`; el digest linux/amd64 fijado en `deploy/compose.yaml` es `sha256:714fb3f3c0aee39ff535cd4618705ee87a3da97b9f6e24c8cbde66b3c3dbd8df`.
+- SQLite-vec y backups persisten en `/data/universal-context` en el VPS. La configuración para aplicar el release correcto está preparada, pero el contenedor productivo no se ha actualizado. La guía `infra-vps` pide confirmación específica antes de actualizar/reiniciar un servicio de producción.
 - La caché BuildKit sin uso se limpió con autorización del usuario. No se limpiaron imágenes, volúmenes, contenedores ni logs.
 - Pruebas MCP autenticadas de inicialización, `memory_health`, guardar, búsqueda exacta y borrado pasaron. Solo se usó una nota sintética, eliminada después.
 - Codex tiene registrado el endpoint remoto y obtiene el bearer token mediante `deploy/codex_header_helper.py`; el secreto permanece en el archivo local ignorado `deploy/.env`.
@@ -17,6 +20,8 @@ La configuración está en deploy/compose.yaml. Apunta al hub privado por HTTPS 
 
 - Codex: URL HTTPS del endpoint MCP y helper local que lee el bearer token desde el `.env` privado.
 - Hermes `life`: Streamable HTTP directo al mismo endpoint. Los perfiles `work` y `career` no se conectan en esta etapa.
+- Codex local-first: `deploy/compose.local.yaml` monta una base local y envía escrituras al hub. Requiere primero corregir la versión del hub. El release 13.3.0 contiene event-log delta-sync; la configuración local lo habilita, pero la prueba aislada no confirmó todavía que una escritura directa del hub aparezca en el cliente.
+- La configuración global actual de Codex sigue usando el endpoint remoto; no se ha cambiado a localhost mientras el cliente híbrido aún no esté listo para uso continuo.
 - ChatGPT web, Claude y otros: una etapa posterior, cuando se configure y verifique OAuth para clientes de navegador.
 
 ## Límites
@@ -33,4 +38,5 @@ La configuración está en deploy/compose.yaml. Apunta al hub privado por HTTPS 
 - `memory_store`, búsqueda exacta y borrado por hash funcionaron con una nota sintética, que se eliminó.
 - La configuración global de Codex reporta el servidor habilitado y el helper devuelve la cabecera de autorización sin exponer el secreto.
 - La prueba de Codex terminó con código 0. La prueba de Hermes reportó las operaciones y limpieza como exitosas, aunque su proceso terminó con código 1 por alcanzar el límite de iteraciones configurado.
+- En el stack aislado local 13.3.0, el cliente híbrido verificó el modelo y las capacidades del hub de prueba, almacenó una nota local y la búsqueda en el hub de prueba la encontró. El estado delta reportó peer `compatible` y ciclos sin error; falta demostrar que una nota escrita en el hub llegue a la búsqueda local.
 

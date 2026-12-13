@@ -15,8 +15,8 @@ Compartir una memoria en disco entre Codex y Hermes, alojada en infraestructura 
 
 ## Etapas
 
-1. **Prototipo privado:** despliegue aislado, memoria de prueba y verificación bidireccional entre Codex y Hermes.
-2. **Alcances y replicación:** separar personal, proyectos y trabajo; probar sincronización con bases locales y hub propio.
+1. **Prototipo privado:** despliegue aislado, memoria de prueba y verificación bidireccional entre Codex y Hermes. Completado.
+2. **Cliente local-first:** SQLite local en el Mac con envío al hub propio; luego habilitar sincronización de cambios remotos cuando la versión del hub soporte el protocolo.
 3. **Conectores:** agregar otras IAs y fuentes con captura explícita, exportaciones y permisos por fuente.
 4. **Portabilidad:** exportación legible, restauración, migración y borrado verificable.
 
@@ -26,7 +26,7 @@ Nada se carga automáticamente. Este repo solo contiene código y documentación
 
 ## Estado
 
-El servicio remoto está desplegado en `https://memory.davidmatos.lat/mcp`, protegido por bearer auth y con TLS válido. Codex y Hermes `life` completaron cada uno una operación MCP de guardar → buscar → borrar un marcador sintético, y el hub compartido respondió a ambos. El helper de Codex mantiene el bearer token fuera de la configuración versionada; Hermes conecta directamente por Streamable HTTP y descubre 18 herramientas.
+El servicio remoto está desplegado en `https://memory.davidmatos.lat/mcp`, protegido por bearer auth y con TLS válido. Codex y Hermes `life` completaron cada uno una operación MCP de guardar → buscar → borrar un marcador sintético. La imagen activa del VPS quedó fijada por error a una build antigua de `main`; no ofrece `/api/health/model` ni `/api/sync/capabilities`, necesarios para el modo local-first. En una prueba aislada, el cliente 13.3.0 guardó localmente y la memoria llegó al hub de prueba. El recorrido inverso aún no quedó demostrado. El despliegue correcto está preparado en `deploy/compose.yaml`, pero todavía no se aplicó al VPS.
 
 La caché BuildKit sin uso fue eliminada tras autorización expresa. El perfil personal `life` de Hermes es el único conectado; `work` y `career` no se modificaron ni se reiniciaron contenedores de Hermes.
 
