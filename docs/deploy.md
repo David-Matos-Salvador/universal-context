@@ -10,7 +10,8 @@ La configuración está en deploy/compose.yaml. Apunta al hub privado por HTTPS 
 - Pruebas MCP autenticadas de inicialización, `memory_health`, guardar, búsqueda exacta y borrado pasaron. Solo se usó una nota sintética, eliminada después.
 - Codex tiene registrado el endpoint remoto y obtiene el bearer token mediante `deploy/codex_header_helper.py`; el secreto permanece en el archivo local ignorado `deploy/.env`.
 - Hermes `life` usa Streamable HTTP directo. Se instaló el extra MCP dentro del entorno virtual de ese perfil y `hermes mcp test` conecta y descubre 18 herramientas. No se reinició Hermes; `work` y `career` siguen desconectados.
-- La conexión y descubrimiento están verificados en ambos clientes. Falta verificar el ciclo completo con llamadas originadas dentro de Codex y Hermes.
+- El 2026-12-12 se completó desde Codex y desde una sesión no interactiva de Hermes `life` un ciclo MCP de guardar → búsqueda exacta → borrar sobre el mismo hub, usando marcadores sintéticos independientes.
+- En la sesión Hermes, las tres llamadas MCP tuvieron éxito y el borrado quedó confirmado; el proceso alcanzó el límite de 5 iteraciones al preparar la respuesta final y devolvió código 1. El límite ocurrió después de la limpieza, no durante las operaciones MCP.
 
 ## Clientes previstos
 
@@ -31,5 +32,5 @@ La configuración está en deploy/compose.yaml. Apunta al hub privado por HTTPS 
 - Sin bearer auth, `/mcp` devuelve HTTP 401.
 - `memory_store`, búsqueda exacta y borrado por hash funcionaron con una nota sintética, que se eliminó.
 - La configuración global de Codex reporta el servidor habilitado y el helper devuelve la cabecera de autorización sin exponer el secreto.
-- Hermes `life` reporta conexión y 18 herramientas. Aún no hay una llamada de memoria completada desde una sesión/agente de Hermes o Codex.
+- La prueba de Codex terminó con código 0. La prueba de Hermes reportó las operaciones y limpieza como exitosas, aunque su proceso terminó con código 1 por alcanzar el límite de iteraciones configurado.
 

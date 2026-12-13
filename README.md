@@ -26,9 +26,9 @@ Nada se carga automáticamente. Este repo solo contiene código y documentación
 
 ## Estado
 
-El servicio remoto está desplegado en `https://memory.example.invalid/mcp`, protegido por bearer auth y con TLS válido. El ciclo MCP sintético guardar → buscar → borrar pasó y el dato de prueba se eliminó. Codex está configurado para conectar con el helper local de cabecera; Hermes `life` conecta directamente por Streamable HTTP y descubre 18 herramientas. La conexión y el descubrimiento se verificaron en ambos clientes; aún falta completar una llamada de herramienta originada dentro de Codex y demostrar el intercambio bidireccional desde ambos agentes.
+El servicio remoto está desplegado en `https://memory.example.invalid/mcp`, protegido por bearer auth y con TLS válido. Codex y Hermes `life` completaron cada uno una operación MCP de guardar → buscar → borrar un marcador sintético, y el hub compartido respondió a ambos. El helper de Codex mantiene el bearer token fuera de la configuración versionada; Hermes conecta directamente por Streamable HTTP y descubre 18 herramientas.
 
 La caché BuildKit sin uso fue eliminada tras autorización expresa. El perfil personal `life` de Hermes es el único conectado; `work` y `career` no se modificaron ni se reiniciaron contenedores de Hermes.
 
-El repo local vive en `[local development path omitted]`. Después de revisar los archivos incluidos, se publicará como repositorio privado de GitHub; secretos, memoria y datos personales están excluidos.
+El repo local vive en `[local development path omitted]` y está publicado como [repositorio privado de GitHub](https://github.com/David-Matos-Salvador/universal-context); secretos, memoria y datos personales están excluidos.
 
