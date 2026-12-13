@@ -22,7 +22,7 @@ Hermes life (Streamable HTTP) ────────────────�
 
 ## Corte 2: memoria local por dispositivo
 
-El cliente del Mac usa SQLite-vec como base local y modo híbrido para enviar las escrituras al hub HTTPS. El VPS conserva la base central y permite que Hermes siga disponible aunque el Mac esté apagado. El backend 13.3.0 incluye protocolo delta-sync. La prueba aislada confirmó escritura local→hub y el ciclo delta reportó un peer compatible; una memoria escrita directamente en el hub no apareció en la búsqueda local de la siguiente prueba, así que la dirección hub→Mac sigue pendiente de diagnóstico. La build antigua que ahora corre en el VPS no tiene las rutas necesarias y no debe usarse como hub híbrido.
+El cliente del Mac usa SQLite-vec como base local y modo híbrido para enviar las escrituras al hub HTTPS. El VPS conserva la base central y permite que Hermes siga disponible aunque el Mac esté apagado. El backend 13.3.0 incluye protocolo delta-sync. La prueba aislada confirmó escritura local→hub y lectura hub→Mac mediante sync manual; además, el peer delta quedó compatible y reportó un ciclo sin error. Falta confirmar que la lectura hub→Mac ocurra de forma automática en el ciclo programado. La build antigua que ahora corre en el VPS no tiene las rutas necesarias y no debe usarse como hub híbrido.
 
 La build local v13.3.0 incluye el event log para convergencia entre nodos. Su guía advierte límites aún por validar: los tombstones no siempre impiden que reaparezca un create posterior y el log de eventos no se compacta. La prueba de esta etapa confirmó el envío local→hub, pero no la lectura hub→Mac; no se debe activar como única copia hasta cerrar esa prueba.
 
