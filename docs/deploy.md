@@ -38,5 +38,5 @@ La configuración está en deploy/compose.yaml. Apunta al hub privado por HTTPS 
 - `memory_store`, búsqueda exacta y borrado por hash funcionaron con una nota sintética, que se eliminó.
 - La configuración global de Codex reporta el servidor habilitado y el helper devuelve la cabecera de autorización sin exponer el secreto.
 - La prueba de Codex terminó con código 0. La prueba de Hermes reportó las operaciones y limpieza como exitosas, aunque su proceso terminó con código 1 por alcanzar el límite de iteraciones configurado.
-- En el stack aislado local 13.3.0, el cliente híbrido verificó el modelo y las capacidades del hub de prueba, almacenó una nota local y la búsqueda en el hub de prueba la encontró. El estado delta reportó peer `compatible` y ciclos sin error; falta demostrar que una nota escrita en el hub llegue a la búsqueda local.
+- En el stack aislado local 13.3.0, el cliente híbrido verificó el modelo y las capacidades del hub de prueba. Una nota local llegó al hub; otra nota escrita en el hub apareció en el cliente tras sync manual. El estado delta reportó peer `compatible` y un ciclo sin error; falta confirmar lectura automática en el ciclo programado.
 

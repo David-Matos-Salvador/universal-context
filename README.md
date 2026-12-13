@@ -26,7 +26,7 @@ Nada se carga automáticamente. Este repo solo contiene código y documentación
 
 ## Estado
 
-El servicio remoto está desplegado en `https://memory.example.invalid/mcp`, protegido por bearer auth y con TLS válido. Codex y Hermes `life` completaron cada uno una operación MCP de guardar → buscar → borrar un marcador sintético. La imagen activa del VPS quedó fijada por error a una build antigua de `main`; no ofrece `/api/health/model` ni `/api/sync/capabilities`, necesarios para el modo local-first. En una prueba aislada, el cliente 13.3.0 guardó localmente y la memoria llegó al hub de prueba. El recorrido inverso aún no quedó demostrado. El despliegue correcto está preparado en `deploy/compose.yaml`, pero todavía no se aplicó al VPS.
+El servicio remoto está desplegado en `https://memory.example.invalid/mcp`, protegido por bearer auth y con TLS válido. Codex y Hermes `life` completaron cada uno una operación MCP de guardar → buscar → borrar un marcador sintético. La imagen activa del VPS quedó fijada por error a una build antigua de `main`; no ofrece `/api/health/model` ni `/api/sync/capabilities`, necesarios para el modo local-first. En una prueba aislada con 13.3.0, se confirmaron escritura local→hub y lectura hub→local usando el sync manual; el ciclo delta reportó un peer compatible. El despliegue correcto está preparado en `deploy/compose.yaml`, pero todavía no se aplicó al VPS.
 
 La caché BuildKit sin uso fue eliminada tras autorización expresa. El perfil personal `life` de Hermes es el único conectado; `work` y `career` no se modificaron ni se reiniciaron contenedores de Hermes.
 
