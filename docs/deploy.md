@@ -2,7 +2,7 @@
 
 La configuración está en deploy/compose.yaml. Apunta al hub privado por HTTPS en memory.davidmatos.lat y persiste SQLite-vec y sus copias de seguridad fuera del repo, en /data/universal-context.
 
-## Estado de despliegue (2026-12-13)
+## Estado de despliegue (2026-12-12)
 
 - Servicio activo en `https://memory.example.invalid/mcp`, detrás de Traefik, con certificado Let's Encrypt y bearer auth.
 - Corrección pendiente: la imagen activa tiene etiqueta OCI `main`, revisión `bf23aec70ed517920b3f70e4031c82cffe9be1da` (creada el 2026-05-30) y paquete Python 10.70.3. No es el release v13.3.0 que afirmaba la versión anterior de este documento.
@@ -20,7 +20,7 @@ La configuración está en deploy/compose.yaml. Apunta al hub privado por HTTPS 
 
 - Codex: URL HTTPS del endpoint MCP y helper local que lee el bearer token desde el `.env` privado.
 - Hermes `life`: Streamable HTTP directo al mismo endpoint. Los perfiles `work` y `career` no se conectan en esta etapa.
-- Codex local-first: `deploy/compose.local.yaml` monta una base local y envía escrituras al hub. Requiere primero corregir la versión del hub. El release 13.3.0 contiene event-log delta-sync; la configuración local lo habilita, pero la prueba aislada no confirmó todavía que una escritura directa del hub aparezca en el cliente.
+- Codex local-first: `deploy/compose.local.yaml` monta una base local y envía escrituras al hub. Requiere primero corregir la versión del hub. En el release 13.3.0, la prueba aislada confirmó en ambas direcciones: escritura local visible en el hub y escritura del hub visible en el cliente, ambas después de `POST /api/sync/force`. La sincronización automática programada aún no está verificada.
 - La configuración global actual de Codex sigue usando el endpoint remoto; no se ha cambiado a localhost mientras el cliente híbrido aún no esté listo para uso continuo.
 - ChatGPT web, Claude y otros: una etapa posterior, cuando se configure y verifique OAuth para clientes de navegador.
 
@@ -38,5 +38,5 @@ La configuración está en deploy/compose.yaml. Apunta al hub privado por HTTPS 
 - `memory_store`, búsqueda exacta y borrado por hash funcionaron con una nota sintética, que se eliminó.
 - La configuración global de Codex reporta el servidor habilitado y el helper devuelve la cabecera de autorización sin exponer el secreto.
 - La prueba de Codex terminó con código 0. La prueba de Hermes reportó las operaciones y limpieza como exitosas, aunque su proceso terminó con código 1 por alcanzar el límite de iteraciones configurado.
-- En el stack aislado local 13.3.0, el cliente híbrido verificó el modelo y las capacidades del hub de prueba. Una nota local llegó al hub; otra nota escrita en el hub apareció en el cliente tras sync manual. El estado delta reportó peer `compatible` y un ciclo sin error; falta confirmar lectura automática en el ciclo programado.
+- En el stack aislado local 13.3.0, el cliente híbrido verificó el modelo y las capacidades del hub de prueba. Una nota local llegó al hub y otra nota escrita en el hub apareció en el cliente, ambas tras sync manual. El estado delta reportó peer `compatible` y un ciclo sin error; falta confirmar lectura automática en el ciclo programado.
 
