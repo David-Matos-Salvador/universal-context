@@ -33,6 +33,12 @@ La build local v13.3.0 incluye el event log para convergencia entre nodos. Su gu
 - El agente solo recibe la información de los espacios autorizados para esa sesión.
 - No activar perfiles globales ni captura automática hasta validar que aíslan por alcance.
 
+### Límite actual del prototipo
+
+El hub actual usa una sola `MCP_API_KEY`; cualquier cliente que la tenga obtiene acceso de lectura, escritura y administración, según la [guía del hub autoalojado](https://github.com/doobidoo/mcp-memory-service/blob/main/docs/guides/self-hosted-sync-hub.md). `MCP_AGENT_ID`, tags y particiones ayudan a clasificar/sincronizar, pero no limitan lo que el cliente puede leer. Por eso el hub de esta etapa es solo para memoria personal (`Hermes life` y Codex personal). La IA de trabajo no debe conectarse con esta misma clave.
+
+Para unificar trabajo y vida personal sin mezclar datos, la siguiente capa debe aplicar autorización por espacio y agente, o mantener bóvedas separadas con una promoción explícita de recuerdos permitidos. La interfaz MCP podrá seguir siendo común; la política de acceso debe verificarse en el servidor, no confiar en tags indicados por el modelo.
+
 ## Lo que queda fuera del corte 1
 
 - Importar conversaciones antiguas de ChatGPT, Claude, Gemini o Zed.
