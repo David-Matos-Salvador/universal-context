@@ -1,34 +1,52 @@
 # Universal Context
 
-Memoria personal bajo control del usuario, accesible por distintas IA mediante MCP. Este repositorio contiene el diseño y la configuración de integración; **no contiene la memoria**.
+**User-controlled memory for AI agents, connected through open interfaces.**
 
-## Primera etapa
+Universal Context explores how a personal knowledge store can remain under the user's control while being useful across different AI clients. The project currently connects Codex and Hermes to a shared memory service through the Model Context Protocol (MCP).
 
-Compartir una memoria en disco entre Codex y Hermes, alojada en infraestructura propia. La meta de prueba es guardar una nota sintética desde Codex y recuperarla desde Hermes, y luego invertir el flujo.
+> **Status:** Working proof of concept. Bidirectional save-and-retrieve flows have been verified with synthetic test notes. The project is evolving; it does not claim conformance to an interoperability standard.
 
-- Backend elegido para el prototipo: [mcp-memory-service](https://github.com/doobidoo/mcp-memory-service), con SQLite/SQLite-vec.
-- Transporte: MCP remoto por HTTPS; no exponer HTTP sin autenticación.
-- Datos: volumen persistente del servicio, separado de este repo y de los perfiles nativos de Hermes.
-- Sin Redis en esta etapa: SQLite y el índice vectorial cubren el prototipo.
-- Sin importar historiales todavía: primero se prueba la escritura y recuperación entre dos agentes.
-- Rust queda como opción para conectores propios futuros; no conviene reimplementar el backend existente.
+## Why
 
-## Etapas
+AI context is often tied to one product or conversation. This project tests a more portable approach: keep memory in infrastructure the user controls, make access explicit, and let compatible clients exchange useful context through a documented interface.
 
-1. **Prototipo privado:** despliegue aislado, memoria de prueba y verificación bidireccional entre Codex y Hermes. Completado.
-2. **Cliente local-first:** SQLite local en el Mac con envío al hub propio; luego habilitar sincronización de cambios remotos cuando la versión del hub soporte el protocolo.
-3. **Conectores:** agregar otras IAs y fuentes con captura explícita, exportaciones y permisos por fuente.
-4. **Portabilidad:** exportación legible, restauración, migración y borrado verificable.
+## Current prototype
 
-## Protección de datos
+- **Memory backend:** [mcp-memory-service](https://github.com/doobidoo/mcp-memory-service)
+- **Storage:** SQLite and SQLite-vec
+- **Client interface:** MCP over authenticated HTTPS
+- **Verified clients:** Codex and Hermes
+- **Test data:** Synthetic markers only
 
-Nada se carga automáticamente. Este repo solo contiene código y documentación. La memoria y los archivos de configuración locales se mantienen fuera de Git. No se comparten datos laborales entre perfiles hasta definir y probar límites de acceso.
+The repository contains project documentation and deployment configuration. It does **not** contain personal memory, credentials, or client configuration.
 
-## Estado
+## Roadmap
 
-El servicio remoto está desplegado en `https://memory.example.invalid/mcp`, protegido por bearer auth y con TLS válido. Codex y Hermes `life` completaron cada uno una operación MCP de guardar → buscar → borrar un marcador sintético. La imagen activa del VPS quedó fijada por error a una build antigua de `main`; no ofrece `/api/health/model` ni `/api/sync/capabilities`, necesarios para el modo local-first. En una prueba aislada con 13.3.0, se confirmaron escritura local→hub y lectura hub→local usando el sync manual; el ciclo delta reportó un peer compatible. El despliegue correcto está preparado en `deploy/compose.yaml`, pero todavía no se aplicó al VPS.
+1. **Shared-memory proof of concept** — complete: verify save, search, and delete from both clients.
+2. **Local-first client** — develop local SQLite storage with controlled synchronization.
+3. **Additional connectors** — add clients and sources with explicit capture and per-source permissions.
+4. **Portability controls** — document export, restore, migration, and verifiable deletion.
 
-La caché BuildKit sin uso fue eliminada tras autorización expresa. El perfil personal `life` de Hermes es el único conectado; `work` y `career` no se modificaron ni se reiniciaron contenedores de Hermes.
+## Design principles
 
-El repo local vive en `[local development path omitted]` y está publicado como [repositorio privado de GitHub](https://github.com/David-Matos-Salvador/universal-context); secretos, memoria y datos personales están excluidos.
+- The user controls where memory is stored.
+- Sharing and capture should be explicit.
+- Personal, work, and other contexts should remain separated unless access boundaries are deliberately defined.
+- Export, migration, and deletion are core capabilities.
+- Prefer existing protocols and tools over rebuilding infrastructure without a clear need.
 
+## Scope
+
+This is an independent prototype exploring cross-agent context sharing. It is not affiliated with, endorsed by, or a member of any standards group or industry working group. The implementation may inform future interoperability work, but no standards compliance is claimed.
+
+## Language
+
+Este proyecto explora una memoria personal bajo control del usuario, accesible desde distintos agentes mediante MCP. El prototipo ha verificado flujos bidireccionales con datos sintéticos; todavía está en desarrollo.
+
+## Contributing
+
+The project is currently a personal research prototype. Issues and thoughtful feedback about portability, privacy boundaries, and interoperability are welcome.
+
+---
+
+**Topics:** AI agents · context portability · MCP · personal knowledge management · local-first · SQLite
