@@ -10,6 +10,8 @@ Universal Context explores how AI assistants can share useful memory while the u
 
 AI context is often tied to a single product, model, or conversation. This project tests a portable approach: keep memory in user-controlled infrastructure, expose it through a documented protocol, and make access boundaries explicit.
 
+The next design question is whether context can remain directly readable and editable when the hub or agent changes. The [vision and roadmap](docs/vision-and-roadmap.md) explores a user-controlled Markdown storage mode alongside the current MCP prototype. It is a proposal; the current service still stores context through its memory backend.
+
 ## What works today
 
 - Save and retrieve context from Codex and Hermes through MCP.
@@ -30,9 +32,11 @@ The repository contains documentation and deployment configuration. It does not 
 ## Roadmap
 
 1. **Shared-memory proof of concept** — complete: verify save, search, and delete from both clients.
-2. **Local-first client** — develop local SQLite storage with controlled synchronization.
-3. **Additional connectors** — add clients and sources with explicit capture and per-source permissions.
-4. **Portability controls** — document export, restore, migration, and verifiable deletion.
+2. **Portable local storage** — proposed: test user-controlled Markdown records that a text editor, Obsidian, and an agent can read and edit directly.
+3. **Cross-client sync** — plan a safe way to connect local files to remote agents, with conflict detection and explicit scopes.
+4. **Portability and access controls** — document schema, provenance, export, restore, migration, deletion, and server-enforced authorization.
+
+See the [full vision and roadmap](docs/vision-and-roadmap.md) for goals, proof criteria, limitations, and contribution ideas.
 
 ## Design principles
 
@@ -44,12 +48,12 @@ The repository contains documentation and deployment configuration. It does not 
 
 ## Scope
 
-This is an independent research prototype exploring cross-agent context sharing, agent memory, and MCP-based interoperability. It is not affiliated with or endorsed by any standards body or industry working group. No standards compliance is claimed.
+This is an independent research prototype exploring cross-agent context sharing, agent memory, and MCP-based interoperability. It is not affiliated with or endorsed by Obsidian, any standards body, or any industry working group. No standards compliance is claimed.
 
 ## Resumen en español
 
-Universal Context explora una memoria bajo control del usuario, compartida entre agentes de IA mediante MCP. El prototipo conecta Codex y Hermes con un servicio común y verifica flujos de guardado, búsqueda y eliminación usando datos sintéticos.
+Universal Context explora una memoria bajo control del usuario, compartida entre agentes de IA mediante MCP. El prototipo conecta Codex y Hermes con un servicio común y verifica flujos de guardado, búsqueda y eliminación usando datos sintéticos. La siguiente línea de investigación es almacenar el contexto en archivos legibles que puedan usar agentes y editores como Obsidian sin depender exclusivamente del hub.
 
 ## Contributing
 
-This is currently a personal research prototype. Issues and thoughtful feedback about context portability, privacy boundaries, and interoperability are welcome.
+Feedback, issues, and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), especially for ideas about the portable format, Obsidian compatibility, synchronization, and access boundaries.
