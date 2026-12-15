@@ -1,24 +1,31 @@
 # Universal Context
 
-**User-controlled memory for AI agents, connected through open interfaces.**
+**An experimental, user-controlled context hub for interoperable memory across AI agents.**
 
-Universal Context explores how a personal knowledge store can remain under the user's control while being useful across different AI clients. The project currently connects Codex and Hermes to a shared memory service through the Model Context Protocol (MCP).
+Universal Context explores how AI assistants can share useful memory while the user controls where it lives and which clients can access it. This proof of concept connects **OpenAI Codex** and **Hermes Agent** to one shared memory service through the **Model Context Protocol (MCP)**.
 
-> **Status:** Working proof of concept. Bidirectional save-and-retrieve flows have been verified with synthetic test notes. The project is evolving; it does not claim conformance to an interoperability standard.
+> **Status:** Working proof of concept. Bidirectional save, search, and delete flows have been verified with synthetic test notes. This is an independent experiment; it does not claim conformance to an interoperability standard.
 
-## Why
+## Why this project
 
-AI context is often tied to one product or conversation. This project tests a more portable approach: keep memory in infrastructure the user controls, make access explicit, and let compatible clients exchange useful context through a documented interface.
+AI context is often tied to a single product, model, or conversation. This project tests a portable approach: keep memory in user-controlled infrastructure, expose it through a documented protocol, and make access boundaries explicit.
 
-## Current prototype
+## What works today
 
-- **Memory backend:** [mcp-memory-service](https://github.com/doobidoo/mcp-memory-service)
+- Save and retrieve context from Codex and Hermes through MCP.
+- Search and delete synthetic test notes from both clients.
+- Connect to the existing [mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) rather than building a second memory engine.
+- Run the service over authenticated HTTPS.
+
+## Prototype architecture
+
+- **Clients:** OpenAI Codex and Hermes Agent
+- **Agent interface:** Model Context Protocol (MCP)
+- **Memory service:** mcp-memory-service
 - **Storage:** SQLite and SQLite-vec
-- **Client interface:** MCP over authenticated HTTPS
-- **Verified clients:** Codex and Hermes
 - **Test data:** Synthetic markers only
 
-The repository contains project documentation and deployment configuration. It does **not** contain personal memory, credentials, or client configuration.
+The repository contains documentation and deployment configuration. It does not contain personal memory, credentials, or client configuration.
 
 ## Roadmap
 
@@ -30,23 +37,19 @@ The repository contains project documentation and deployment configuration. It d
 ## Design principles
 
 - The user controls where memory is stored.
-- Sharing and capture should be explicit.
-- Personal, work, and other contexts should remain separated unless access boundaries are deliberately defined.
+- Capture and sharing should be explicit.
+- Personal, work, and other contexts remain separated unless access boundaries are deliberately defined.
 - Export, migration, and deletion are core capabilities.
 - Prefer existing protocols and tools over rebuilding infrastructure without a clear need.
 
 ## Scope
 
-This is an independent prototype exploring cross-agent context sharing. It is not affiliated with, endorsed by, or a member of any standards group or industry working group. The implementation may inform future interoperability work, but no standards compliance is claimed.
+This is an independent research prototype exploring cross-agent context sharing, agent memory, and MCP-based interoperability. It is not affiliated with or endorsed by any standards body or industry working group. No standards compliance is claimed.
 
-## Language
+## Resumen en español
 
-Este proyecto explora una memoria personal bajo control del usuario, accesible desde distintos agentes mediante MCP. El prototipo ha verificado flujos bidireccionales con datos sintéticos; todavía está en desarrollo.
+Universal Context explora una memoria bajo control del usuario, compartida entre agentes de IA mediante MCP. El prototipo conecta Codex y Hermes con un servicio común y verifica flujos de guardado, búsqueda y eliminación usando datos sintéticos.
 
 ## Contributing
 
-The project is currently a personal research prototype. Issues and thoughtful feedback about portability, privacy boundaries, and interoperability are welcome.
-
----
-
-**Topics:** AI agents · context portability · MCP · personal knowledge management · local-first · SQLite
+This is currently a personal research prototype. Issues and thoughtful feedback about context portability, privacy boundaries, and interoperability are welcome.
