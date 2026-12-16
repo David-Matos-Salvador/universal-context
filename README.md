@@ -1,38 +1,68 @@
 # Universal Context
 
-Memoria personal bajo control del usuario, accesible por distintas IA mediante MCP. Este repositorio contiene el diseño y la configuración de integración; **no contiene la memoria**.
+**An experimental, user-controlled context hub for interoperable memory across AI agents.**
 
-## Primera etapa
+Universal Context explores how AI assistants can share useful memory while the user controls where it lives and which clients can access it. This proof of concept connects **OpenAI Codex** and **Hermes Agent** to one shared memory service through the **Model Context Protocol (MCP)**.
 
-Compartir una memoria en disco entre Codex y Hermes, alojada en infraestructura propia. La meta de prueba es guardar una nota sintética desde Codex y recuperarla desde Hermes, y luego invertir el flujo.
+> **Status:** Working proof of concept. Bidirectional save, search, and delete flows have been verified with synthetic test notes. This is an independent experiment; it does not claim conformance to an interoperability standard.
 
-- Backend elegido para el prototipo: [mcp-memory-service](https://github.com/doobidoo/mcp-memory-service), con SQLite/SQLite-vec.
-- Transporte: MCP remoto por HTTPS; no exponer HTTP sin autenticación.
-- Datos: volumen persistente del servicio, separado de este repo y de los perfiles nativos de Hermes.
-- Sin Redis en esta etapa: SQLite y el índice vectorial cubren el prototipo.
-- Sin importar historiales todavía: primero se prueba la escritura y recuperación entre dos agentes.
-- Rust queda como opción para conectores propios futuros; no conviene reimplementar el backend existente.
+## Why this project
 
-## Etapas
+AI context is often tied to a single product, model, or conversation. This project tests a portable approach: keep memory in user-controlled infrastructure, expose it through a documented protocol, and make access boundaries explicit.
 
-1. **Prototipo privado:** despliegue aislado, memoria de prueba y verificación bidireccional entre Codex y Hermes. Completado.
-2. **Cliente local-first:** SQLite local en el Mac con sincronización bidireccional al hub propio. Las dos direcciones se verificaron manualmente; el ciclo programado queda pendiente de una comprobación sin intervención.
-3. **Conectores:** agregar otras IAs y fuentes con captura explícita, exportaciones y permisos por fuente.
-4. **Portabilidad:** exportación legible, restauración, migración y borrado verificable.
+The next design question is whether context can remain directly readable and editable when the hub or agent changes. The [vision and roadmap](docs/vision-and-roadmap.md) explores a user-controlled Markdown storage mode alongside the current MCP prototype. It is a proposal; the current service still stores context through its memory backend.
 
-## Protección de datos
+## What works today
 
-Nada se carga automáticamente. Este repo solo contiene código y documentación. La memoria y los archivos de configuración locales se mantienen fuera de Git. No se comparten datos laborales entre perfiles hasta definir y probar límites de acceso.
+- Save and retrieve context from Codex and Hermes through MCP.
+- Search and delete synthetic test notes from both clients.
+- Run Codex against a local SQLite-vec MCP client that syncs with the VPS hub.
+- Verify manual synchronization in both directions between the Mac and the hub.
+- Connect to the existing [mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) rather than building a second memory engine.
+- Run the service over authenticated HTTPS.
 
-## Estado
+## Prototype architecture
 
-El hub `v0.1.0` está desplegado en `https://memory.davidmatos.lat/mcp`, protegido por bearer auth y TLS. Corre la imagen oficial v13.3.0 por digest. La base SQLite del VPS se conservó y se creó una copia consistente cuya integridad se verificó. Codex usa un cliente híbrido local en `127.0.0.1:18766`; el hub reporta el peer `hub` como compatible. Una prueba MCP sintética comprobó sincronización local→hub y hub→local. Los marcadores de prueba se borraron y las búsquedas finales quedaron vacías.
+- **Clients:** OpenAI Codex and Hermes Agent
+- **Agent interface:** Model Context Protocol (MCP)
+- **Memory service:** mcp-memory-service
+- **Storage:** Local SQLite-vec on the Mac, synced to SQLite-vec on the VPS
+- **Hermes:** `life` connects directly to the VPS hub over HTTPS
+- **Test data:** Synthetic markers only
 
-Hermes `life` continúa conectado directamente al hub y `hermes mcp test universal-context` descubrió 27 herramientas. No reinicié Hermes ni conecté los perfiles `work` o `career`. El conector MCP de Codex quedó apuntando al cliente local y se verificó un store → búsqueda exacta → borrado usando solo un marcador sintético.
+The repository contains documentation and deployment configuration. It does not contain personal memory, credentials, or client configuration.
 
-La clave única del hub da acceso de lectura, escritura y administración. Por eso la memoria laboral todavía no se conecta al mismo hub; falta definir permisos por servidor o bóvedas separadas.
+## Roadmap
 
-La caché BuildKit sin uso se eliminó con autorización expresa. No se tocaron imágenes, volúmenes, contenedores ni logs para esa limpieza.
+1. **Shared-memory proof of concept** — complete: verify save, search, and delete from both clients.
+2. **Local-first client** — complete for manual sync: Codex uses local SQLite-vec; local→hub and hub→local flows passed. Verify an unattended scheduled cycle next.
+3. **Portable local storage** — proposed: test user-controlled Markdown records that a text editor, Obsidian, and an agent can read and edit directly.
+4. **More clients and access controls** — connect additional personal AI clients, then define server-enforced scopes before any work profile uses the hub.
 
-El repo local vive en `/Users/work/Desktop/private/universal-context` y está publicado como [repositorio privado de GitHub](https://github.com/David-Matos-Salvador/universal-context); secretos, memoria y datos personales están excluidos.
+See the [full vision and roadmap](docs/vision-and-roadmap.md) for goals, proof criteria, limitations, and contribution ideas. Follow the [client connection guide](docs/connecting-clients.md) to connect an existing deployment.
 
+## Deployment status (2026-12-14)
+
+Release `v0.1.0` runs the official mcp-memory-service v13.3.0 image on the VPS. Codex's MCP entry points to the local client at `127.0.0.1:18766`; Hermes `life` stays connected to the HTTPS hub. Both synchronization directions were tested manually and all synthetic test notes were deleted. The existing SQLite database was preserved and its pre-deployment backup passed `PRAGMA integrity_check`.
+
+The hub currently uses one API key with full read/write/admin access. Work memory is not connected until server-side access boundaries or separate vaults are designed and verified.
+
+## Design principles
+
+- The user controls where memory is stored.
+- Capture and sharing should be explicit.
+- Personal, work, and other contexts remain separated unless access boundaries are deliberately defined.
+- Export, migration, and deletion are core capabilities.
+- Prefer existing protocols and tools over rebuilding infrastructure without a clear need.
+
+## Scope
+
+This is an independent research prototype exploring cross-agent context sharing, agent memory, and MCP-based interoperability. It is not affiliated with or endorsed by Obsidian, any standards body, or any industry working group. No standards compliance is claimed.
+
+## Resumen en español
+
+Universal Context explora una memoria bajo control del usuario, compartida entre agentes de IA mediante MCP. El prototipo conecta Codex y Hermes con un servicio común y verifica flujos de guardado, búsqueda y eliminación usando datos sintéticos. La siguiente línea de investigación es almacenar el contexto en archivos legibles que puedan usar agentes y editores como Obsidian sin depender exclusivamente del hub.
+
+## Contributing
+
+Feedback, issues, and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), especially for ideas about the portable format, Obsidian compatibility, synchronization, and access boundaries.
