@@ -6,7 +6,6 @@ Universal Context explores how AI assistants can share useful memory while the u
 
 > **Status:** Working proof of concept. Bidirectional save, search, and delete flows have been verified with synthetic test notes. This is an independent experiment; it does not claim conformance to an interoperability standard.
 
-
 If this experiment is useful to you, please [⭐ star the repository](https://github.com/David-Matos-Salvador/universal-context) to help others discover it. Want to adapt or extend the prototype? [🍴 Fork it](https://github.com/David-Matos-Salvador/universal-context/fork). Ideas and constructive feedback are welcome through [GitHub Issues](https://github.com/David-Matos-Salvador/universal-context/issues).
 
 ## Why this project
