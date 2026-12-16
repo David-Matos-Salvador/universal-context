@@ -21,7 +21,7 @@ Hermes life ──────────────────────�
 
 ## Corte 2: memoria local por dispositivo
 
-El cliente del Mac usa SQLite-vec como base local y modo híbrido para sincronizar con el hub HTTPS. El VPS conserva la base central y permite que Hermes siga disponible aunque el Mac esté apagado. El backend 13.3.0 negocia delta-sync; el peer `hub` reporta `compatible` y ciclo `synced`. Las dos direcciones se verificaron manualmente. El ciclo automático está configurado cada 90 segundos, pero falta una comprobación desatendida para certificarlo.
+El cliente del Mac usa SQLite-vec como base local y modo híbrido para sincronizar con el hub HTTPS. El VPS conserva la base central y permite que Hermes siga disponible aunque el Mac esté apagado. El backend 13.3.0 negocia delta-sync; el peer `hub` reporta `compatible` y ciclo `synced`. Las dos direcciones se verificaron manualmente. También se observó una escritura local que llegó al hub en 5 segundos sin ejecutar `force sync`.
 
 La imagen v13.3.0 del hub está desplegada y el cliente local está activo. La guía del backend advierte límites pendientes en tombstones y compactación del log de eventos; no se debe tratar la sincronización como sustituto de respaldos.
 
@@ -42,7 +42,7 @@ Para unificar trabajo y vida personal sin mezclar datos, la siguiente capa debe 
 
 - Importar conversaciones antiguas de ChatGPT, Claude, Gemini o Zed.
 - Capturar automáticamente todos los prompts.
-- Sincronización automática aún no observada durante un ciclo desatendido.
+- Sync continuo entre más dispositivos personales.
 - Redis, Google Drive, cifrado adicional de cliente o una API propia.
 - Cambios a la instalación o memoria nativa de Hermes.
 

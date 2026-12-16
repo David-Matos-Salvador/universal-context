@@ -35,7 +35,7 @@ The repository contains documentation and deployment configuration. It does not 
 ## Roadmap
 
 1. **Shared-memory proof of concept** — complete: verify save, search, and delete from both clients.
-2. **Local-first client** — complete for manual sync: Codex uses local SQLite-vec; local→hub and hub→local flows passed. Verify an unattended scheduled cycle next.
+2. **Local-first client** — complete: Codex uses local SQLite-vec; local↔hub sync passed in both directions, and a scheduled local→hub sync was observed without forcing it.
 3. **Portable local storage** — proposed: test user-controlled Markdown records that a text editor, Obsidian, and an agent can read and edit directly.
 4. **More clients and access controls** — connect additional personal AI clients, then define server-enforced scopes before any work profile uses the hub.
 

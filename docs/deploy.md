@@ -19,7 +19,7 @@ La configuración está en deploy/compose.yaml. Apunta al hub privado por HTTPS 
 
 - Codex: el MCP global apunta a `http://127.0.0.1:18766/mcp`, con helper local que lee la clave del cliente desde `deploy/.env.local`. El contenedor local queda enlazado solo a loopback y conserva una base SQLite local.
 - Hermes `life`: Streamable HTTP directo al mismo endpoint. Los perfiles `work` y `career` no se conectan en esta etapa.
-- Codex local-first: `deploy/compose.local.yaml` ejecuta modo híbrido con SQLite-vec local y sincronización delta cada 90 segundos. El peer `hub` reporta `compatible`, versión 13.3.0 y protocolo 1. Se verificó manualmente escritura local→hub y hub→local con `POST /api/sync/force`; el ciclo programado está habilitado, pero no se esperó un ciclo desatendido para certificarlo.
+- Codex local-first: `deploy/compose.local.yaml` ejecuta modo híbrido con SQLite-vec local y sincronización delta cada 90 segundos. El peer `hub` reporta `compatible`, versión 13.3.0 y protocolo 1. Se verificaron manualmente escritura local→hub y hub→local con `POST /api/sync/force`; además, una escritura local llegó al hub en 5 segundos sin forzar sync.
 - El conector MCP de Codex está habilitado con la URL local y el helper fue probado con `.env.local`; la clave no se imprimió ni se subió a Git.
 - ChatGPT web, Claude y otros: una etapa posterior, cuando se configure y verifique OAuth para clientes de navegador.
 
@@ -39,6 +39,7 @@ La configuración está en deploy/compose.yaml. Apunta al hub privado por HTTPS 
 - La prueba de Codex terminó con código 0. La prueba de Hermes reportó las operaciones y limpieza como exitosas, aunque su proceso terminó con código 1 por alcanzar el límite de iteraciones configurado.
 - En el cliente híbrido del Mac, el health check y las capacidades devuelven HTTP 200. El estado delta mostró `status=synced`, peer `compatible`, cero errores y protocolo 1.
 - Se verificó escritura local→hub y pull hub→local con marcadores sintéticos; ambos se borraron y las búsquedas finales en ambos lados quedaron vacías.
+- Una escritura local sintética llegó al hub por el ciclo delta programado sin llamar a `force sync`; se eliminó después y la limpieza quedó confirmada en ambos lados.
 - Hermes `life` pasó `hermes mcp test universal-context` y descubrió 27 herramientas. El conector MCP de Codex quedó configurado a localhost; una llamada sintética store→search→delete a través del conector del cliente también se sincronizó al hub y se limpió.
 - `memory_health` del cliente local muestra `cloudflare_sync=sync_failing`, aunque `/api/sync/status` reporta el peer `hub` como compatible y los ciclos como `synced`. El flujo real se verificó por ambos endpoints; el indicador heredado de Cloudflare parece no corresponder al backend HTTP.
 
