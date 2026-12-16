@@ -28,7 +28,7 @@ Codex CLI and the IDE extension share MCP configuration. Put the token in the en
 
 ```sh
 codex mcp add universal-context \
-  --url https://<your-host>/mcp \
+  --url https://YOUR_HOST/mcp \
   --bearer-token-env-var UNIVERSAL_CONTEXT_TOKEN
 ```
 
@@ -45,7 +45,7 @@ Official guide: [Codex MCP servers](https://learn.chatgpt.com/docs/extend/mcp).
 MCP support is included with Hermes. Add the server using the interactive command:
 
 ```sh
-hermes mcp add universal-context --url https://<your-host>/mcp
+hermes mcp add universal-context --url https://YOUR_HOST/mcp
 ```
 
 When Hermes asks whether the server needs authentication, choose the authenticated option and provide the token. The CLI stores it in Hermes’ private credential configuration and places only a variable reference in the server config. Review the tool list before enabling it; allow only the tools you need.
