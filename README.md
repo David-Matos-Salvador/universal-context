@@ -36,7 +36,7 @@ The repository contains documentation and deployment configuration. It does not 
 3. **Cross-client sync** — plan a safe way to connect local files to remote agents, with conflict detection and explicit scopes.
 4. **Portability and access controls** — document schema, provenance, export, restore, migration, deletion, and server-enforced authorization.
 
-See the [full vision and roadmap](docs/vision-and-roadmap.md) for goals, proof criteria, limitations, and contribution ideas.
+See the [full vision and roadmap](docs/vision-and-roadmap.md) for goals, proof criteria, limitations, and contribution ideas. Follow the [client connection guide](docs/connecting-clients.md) to connect an existing deployment.
 
 ## Design principles
 
