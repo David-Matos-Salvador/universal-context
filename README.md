@@ -40,6 +40,7 @@ The repository contains documentation and deployment configuration. It does not 
 2. **Local-first client** — complete: Codex uses local SQLite-vec; local↔hub sync passed in both directions, and a scheduled local→hub sync was observed without forcing it.
 3. **Portable local storage** — proposed: test user-controlled Markdown records that a text editor, Obsidian, and an agent can read and edit directly.
 4. **More clients and access controls** — connect additional personal AI clients, then define server-enforced scopes before any work profile uses the hub.
+5. **Shared artifacts** — idea: publish pages and small apps to user-controlled infrastructure and open or edit them from different AI clients. Existing tools will be evaluated first.
 
 See the [full vision and roadmap](docs/vision-and-roadmap.md) for goals, proof criteria, limitations, and contribution ideas. Follow the [client connection guide](docs/connecting-clients.md) to connect an existing deployment.
 
