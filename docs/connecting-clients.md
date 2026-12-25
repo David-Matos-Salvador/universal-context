@@ -1,6 +1,6 @@
 # Connect an MCP client to Universal Context
 
-This guide covers the current proof of concept. It does not install a new server package.
+This guide covers the current proof of concept. To start a server first, see [Run your own server](self-host.md).
 
 ## What is installed where?
 
@@ -21,6 +21,12 @@ You need all of the following from the instance operator:
 Keep the token in your local credential store or the client’s secret manager. Never put it in a shared config file, public chat, or Git.
 
 > **Current access boundary:** the prototype’s shared `MCP_API_KEY` grants broad read, write, and administrative access. It is intended for the owner’s personal profiles and synthetic test data, not for workplace profiles or sharing with other people. The project needs verified per-agent, per-scope authorization before recommending shared or work use. See [architecture and access limits](architecture.md#límites-de-acceso).
+
+## Claude Code
+
+Install the [Universal Context plugin](../plugins/universal-context/README.md). It asks for your server's address and key, keeps the key in Claude Code's credential store, and adds a skill for searching and saving notes.
+
+If you do not have a server yet, see [Run your own server](self-host.md).
 
 ## Codex CLI and IDE
 

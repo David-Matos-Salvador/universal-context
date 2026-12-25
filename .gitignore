@@ -13,3 +13,4 @@ vault/
 .venv/
 __pycache__/
 
+universal-context-backup*.tgz
