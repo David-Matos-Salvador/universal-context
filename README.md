@@ -1,12 +1,52 @@
-# Universal Context
+# Universal Context: shared memory for AI agents
 
-**An experimental, user-controlled context hub for interoperable memory across AI agents.**
+**One long-term memory for Claude Code, Codex, Antigravity, Gemini CLI, Hermes, and other AI agents. Self-hosted, and connected over MCP.**
 
-Universal Context explores how AI assistants can share useful memory while the user controls where it lives and which clients can access it. This proof of concept connects **OpenAI Codex** and **Hermes Agent** to one shared memory service through the **Model Context Protocol (MCP)**.
+Tell one agent to remember something, and another agent can find it. Your notes live on a server you run, not inside one company's product.
 
-> **Status:** Working proof of concept. Bidirectional save, search, and delete flows have been verified with synthetic test notes. This is an independent experiment; it does not claim conformance to an interoperability standard.
+> **Status:** working proof of concept, tested with synthetic notes. It is an independent experiment and does not claim conformance to an interoperability standard.
 
-If this experiment is useful to you, please [⭐ star the repository](https://github.com/David-Matos-Salvador/universal-context) to help others discover it. Want to adapt or extend the prototype? [🍴 Fork it](https://github.com/David-Matos-Salvador/universal-context/fork). Ideas and constructive feedback are welcome through [GitHub Issues](https://github.com/David-Matos-Salvador/universal-context/issues).
+## Quick start
+
+1. **[Run your own server](docs/self-host.md)** with Docker. Nobody hosts your notes for you.
+2. **[Connect your agent](docs/connecting-clients.md)** with your server's address and key.
+3. **Add the skill**, so your agent knows when to search, save, and delete:
+
+   ```sh
+   npx skills add David-Matos-Salvador/universal-context
+   ```
+
+With Claude Code, the [plugin](plugins/universal-context/README.md) does steps 2 and 3:
+
+```sh
+claude plugin marketplace add David-Matos-Salvador/universal-context
+claude plugin install universal-context@universal-context
+```
+
+Then ask in your own words: "remember that I prefer window seats", "what did we decide about the trip?", "forget that note".
+
+## Which agents work?
+
+| Agent | How to connect | What was tested |
+|---|---|---|
+| Claude Code | [Plugin](plugins/universal-context/README.md) | Save and search |
+| OpenAI Codex | [MCP](docs/connecting-clients.md#codex-cli-and-ide) | Save, search, and delete |
+| Hermes Agent | [MCP](docs/connecting-clients.md#hermes-agent) | Save, search, and delete |
+| Google Antigravity | [MCP](docs/connecting-clients.md#google-antigravity) | Connection only |
+| Gemini CLI | [MCP](docs/connecting-clients.md#gemini-cli) | Connection only |
+| Claude web, desktop, and mobile | [Connector](docs/connecting-clients.md#claude-on-the-web-desktop-or-mobile) | Not tested |
+| ChatGPT | [Custom MCP server](docs/connecting-clients.md#chatgpt), on some plans | Not tested |
+| Other agents | [Remote MCP over HTTP](docs/connecting-clients.md#other-mcp-clients) | Not tested |
+
+All tests used synthetic notes.
+
+## What to know first
+
+- **One key opens everything.** Anyone with it can read, change, and delete all your notes. Do not share a server between people, or mix personal and work notes in it.
+- **Agents save only what you ask for or approve.** This is an instruction in the skill, not a limit enforced by the server.
+- **Do not store passwords or keys.** The skill tells agents to refuse them.
+
+If this is useful to you, [star the repository](https://github.com/David-Matos-Salvador/universal-context) to help others find it. Ideas and problems are welcome in [GitHub Issues](https://github.com/David-Matos-Salvador/universal-context/issues).
 
 ## Why this project
 
@@ -14,7 +54,7 @@ AI context is often tied to a single product, model, or conversation. This proje
 
 The next design question is whether context can remain directly readable and editable when the hub or agent changes. The [vision and roadmap](docs/vision-and-roadmap.md) explores a user-controlled Markdown storage mode alongside the current MCP prototype. It is a proposal; the current service still stores context through its memory backend.
 
-## What works today
+## What the prototype has shown
 
 - Save and retrieve context from Codex and Hermes through MCP.
 - Search and delete synthetic test notes from both clients.
@@ -23,22 +63,13 @@ The next design question is whether context can remain directly readable and edi
 - Connect to the existing [mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) rather than building a second memory engine.
 - Run the service over authenticated HTTPS.
 
-## Try it with your own server
-
-Each person runs their own server and keeps their own notes; nobody hosts them for you.
-
-1. [Run your own server](docs/self-host.md) with Docker.
-2. [Install the Claude Code plugin](plugins/universal-context/README.md), or [connect another MCP client](docs/connecting-clients.md).
-
-The plugin is an early version, tested on one Mac with synthetic notes.
-
 ## Prototype architecture
 
-- **Clients:** OpenAI Codex and Hermes Agent
+- **Clients:** any agent that supports remote MCP over HTTP; see the table above
 - **Agent interface:** Model Context Protocol (MCP)
 - **Memory service:** mcp-memory-service
-- **Storage:** Local SQLite-vec on the Mac, synced to SQLite-vec on the VPS
-- **Hermes:** `life` connects directly to the VPS hub over HTTPS
+- **Storage:** SQLite-vec on the server you run
+- **Author's setup:** a hub on a VPS over HTTPS, plus a tested option that syncs a local copy on a Mac
 - **Test data:** Synthetic markers only
 
 The repository contains documentation and deployment configuration. It does not contain personal memory, credentials, or client configuration.
@@ -46,7 +77,7 @@ The repository contains documentation and deployment configuration. It does not 
 ## Roadmap
 
 1. **Shared-memory proof of concept** — complete: verify save, search, and delete from both clients.
-2. **Local-first client** — complete: Codex uses local SQLite-vec; local↔hub sync passed in both directions, and a scheduled local→hub sync was observed without forcing it.
+2. **Local-first client** — complete: tested with Codex on local SQLite-vec; local↔hub sync passed in both directions, and a scheduled local→hub sync was observed without forcing it.
 3. **Portable local storage** — proposed: test user-controlled Markdown records that a text editor, Obsidian, and an agent can read and edit directly.
 4. **More clients and access controls** — connect additional personal AI clients, then define server-enforced scopes before any work profile uses the hub.
 5. **Shared artifacts** — idea: publish pages and small apps to user-controlled infrastructure and open or edit them from different AI clients. Existing tools will be evaluated first.
@@ -73,8 +104,12 @@ This is an independent research prototype exploring cross-agent context sharing,
 
 ## Resumen en español
 
-Universal Context explora una memoria bajo control del usuario, compartida entre agentes de IA mediante MCP. El prototipo conecta Codex y Hermes con un servicio común y verifica flujos de guardado, búsqueda y eliminación usando datos sintéticos. La siguiente línea de investigación es almacenar el contexto en archivos legibles que puedan usar agentes y editores como Obsidian sin depender exclusivamente del hub.
+Universal Context explora una memoria bajo control del usuario, compartida entre agentes de IA mediante MCP. Sirve para Claude Code, Codex, Antigravity, Gemini CLI, Hermes y otros agentes compatibles: lo que guardas con uno, lo encuentra otro. Cada persona usa [su propio servidor](docs/self-host.md). Es un prototipo probado con datos sintéticos. La siguiente línea de investigación es almacenar el contexto en archivos legibles que puedan usar agentes y editores como Obsidian sin depender exclusivamente del hub.
 
 ## Contributing
 
 Feedback, issues, and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), especially for ideas about the portable format, Obsidian compatibility, synchronization, and access boundaries.
+
+## License
+
+[MIT](LICENSE). The memory server, [mcp-memory-service](https://github.com/doobidoo/mcp-memory-service), is a separate project with its own Apache-2.0 license.

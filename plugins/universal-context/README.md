@@ -23,6 +23,10 @@ Ask in your own words: "remember that I prefer window seats", "what did we decid
 
 The included skill tells Claude to save only what you ask for or approve, to skip secrets and work information, and to show you a note before deleting it. A short message at the start of each session tells Claude to use this server instead of its built-in memory, which your other agents cannot read. These are instructions for the model, not limits enforced by the server.
 
+## Privacy
+
+The plugin sends your searches and saved notes only to the server address you enter. Its author receives nothing. Claude Code processes your conversations under its own terms.
+
 ## Before you connect it
 
 - **The API key gives full access** to read, change, and delete everything on that server. Do not share it, and do not use one server for several people.
@@ -30,4 +34,4 @@ The included skill tells Claude to save only what you ask for or approve, to ski
 - Use `https://` for any server that is not on your own computer. The plugin does not check this for you.
 - Notes that Claude reads become part of your conversation with Claude.
 
-This plugin is for Claude Code. For other clients, see [Connect an MCP client](https://github.com/David-Matos-Salvador/universal-context/blob/main/docs/connecting-clients.md).
+This plugin is for Claude Code. The same server also works with Antigravity, Gemini CLI, Codex, Hermes, and other MCP clients: see [Connect an MCP client](https://github.com/David-Matos-Salvador/universal-context/blob/main/docs/connecting-clients.md).

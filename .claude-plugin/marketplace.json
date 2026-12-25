@@ -9,7 +9,7 @@
     {
       "name": "universal-context",
       "source": "./plugins/universal-context",
-      "description": "Connect Claude Code to your own Universal Context memory server."
+      "description": "Shared long-term memory across AI agents, on your own MCP server."
     }
   ]
 }

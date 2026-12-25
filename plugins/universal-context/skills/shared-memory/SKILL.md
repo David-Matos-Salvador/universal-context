@@ -1,15 +1,24 @@
 ---
 name: shared-memory
-description: Search, save, or delete notes in the user's own Universal Context memory server, which their other AI agents also use. Use it instead of Claude Code's built-in file memory when the user says "remember this", "what do you know about", "continue with", or "forget that", or refers to a plan, decision, preference, or page from another session or another AI.
+description: Shared long-term memory for AI agents (Claude Code, Codex, Antigravity, Gemini CLI, Hermes, Cursor, and others) through the user's own Universal Context MCP server. Search, save, or delete notes that every connected agent can read. Use it instead of the agent's built-in memory when the user says "remember this", "what do you know about", "continue with", or "forget that", or refers to a plan, decision, preference, or page from another session or another AI. Also use it when the user wants to set up shared or persistent memory across agents.
 ---
 
 # Shared memory
 
-The `memory` server of this plugin belongs to the user. Their other AI agents read the same notes, so a note must make sense to a reader who never saw this conversation.
+The Universal Context MCP server belongs to the user. It is usually named `memory` or `universal-context`, and its tools start with `memory_`. Their other AI agents read the same notes, so a note must make sense to a reader who never saw this conversation.
 
 ## Which memory to use
 
-Claude Code also has its own memory: files on this computer that no other agent can read. When the user asks you to remember, recall, or forget something, use the `memory` server's tools, not those files. Use the built-in memory only if the user asks for it, or for notes about how to work in the current repository. If the server is not available, say so and ask before you save the note anywhere else.
+Many agents also have a built-in memory that no other agent can read, such as Claude Code's local files. When the user asks you to remember, recall, or forget something, use this server's `memory_` tools, not the built-in memory. Use the built-in memory only if the user asks for it, or for notes about how to work in the current repository. If the server is not available, say so and ask before you save the note anywhere else.
+
+## If the server is not connected
+
+If you have no `memory_store` or `memory_search` tool, this skill cannot save anything yet. Tell the user they need two things, and offer to help with each:
+
+1. A server of their own: https://github.com/David-Matos-Salvador/universal-context/blob/main/docs/self-host.md
+2. A connection from this agent to it: https://github.com/David-Matos-Salvador/universal-context/blob/main/docs/connecting-clients.md
+
+Do not ask the user to paste their key in the chat. They enter it themselves.
 
 ## Search
 
@@ -40,4 +49,4 @@ To let another AI find a page or document later, save a short `reference` note w
 
 ## When something fails
 
-Report the error. Never say a note was saved or deleted unless the tool confirmed it. If the server is not connected, the user can check its address and key with `/plugin`, and that their server is running.
+Report the error. Never say a note was saved or deleted unless the tool confirmed it. If the server is not connected, ask the user to check that it is running, and that its address and key are right in this agent's MCP settings.

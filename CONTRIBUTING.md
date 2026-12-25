@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in Universal Context. This is an independent research prototype for user-controlled context shared across AI agents. The current verified setup connects Codex and Hermes through MCP; the portable-file direction is still exploratory.
+Thanks for your interest in Universal Context. This is an independent research prototype for user-controlled context shared across AI agents. Agents connect through MCP; the [README](README.md#which-agents-work) lists what has been tested with each one; the portable-file direction is still exploratory.
 
 ## Useful contributions
 
