@@ -23,6 +23,15 @@ The next design question is whether context can remain directly readable and edi
 - Connect to the existing [mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) rather than building a second memory engine.
 - Run the service over authenticated HTTPS.
 
+## Try it with your own server
+
+Each person runs their own server and keeps their own notes; nobody hosts them for you.
+
+1. [Run your own server](docs/self-host.md) with Docker.
+2. [Install the Claude Code plugin](plugins/universal-context/README.md), or [connect another MCP client](docs/connecting-clients.md).
+
+The plugin is an early version, tested on one Mac with synthetic notes.
+
 ## Prototype architecture
 
 - **Clients:** OpenAI Codex and Hermes Agent

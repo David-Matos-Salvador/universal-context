@@ -1,0 +1,15 @@
+{
+  "name": "universal-context",
+  "owner": {
+    "name": "David Matos Salvador",
+    "url": "https://github.com/David-Matos-Salvador"
+  },
+  "description": "Plugins that connect AI agents to a memory server you control.",
+  "plugins": [
+    {
+      "name": "universal-context",
+      "source": "./plugins/universal-context",
+      "description": "Connect Claude Code to your own Universal Context memory server."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "universal-context",
+  "version": "0.1.0",
+  "description": "Connect Claude Code to your own Universal Context memory server, and save only what you approve.",
+  "author": {
+    "name": "David Matos Salvador",
+    "url": "https://github.com/David-Matos-Salvador"
+  },
+  "homepage": "https://github.com/David-Matos-Salvador/universal-context",
+  "repository": "https://github.com/David-Matos-Salvador/universal-context",
+  "keywords": [
+    "memory",
+    "mcp",
+    "context",
+    "self-hosted"
+  ],
+  "userConfig": {
+    "server_url": {
+      "type": "string",
+      "title": "Server URL",
+      "description": "Full MCP address of your own server, including /mcp. Use https:// unless the server runs on this computer.",
+      "default": "http://127.0.0.1:18780/mcp",
+      "required": true
+    },
+    "api_key": {
+      "type": "string",
+      "title": "API key",
+      "description": "The MCP_API_KEY of your own server. It gives full access to that memory.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}
