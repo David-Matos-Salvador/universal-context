@@ -8,7 +8,7 @@ The `universal-context` repository describes the project and its deployment. The
 
 The endpoint URL and authentication token belong to the operator of an instance. They are not published in this repository. Do not guess an endpoint from the repo name, and do not commit or paste a real token into a repository, issue, screenshot, or prompt.
 
-This prototype has connected Codex and Hermes to one instance. Other clients can connect if they support remote MCP over Streamable HTTP and the authentication method that instance requires.
+Claude Code, Codex, and Hermes have saved and found test notes through this server. Antigravity and Gemini CLI have been checked for connection only. Other clients can connect if they support remote MCP over Streamable HTTP and the authentication method that instance requires.
 
 ## Before connecting
 
@@ -22,11 +22,49 @@ Keep the token in your local credential store or the client’s secret manager. 
 
 > **Current access boundary:** the prototype’s shared `MCP_API_KEY` grants broad read, write, and administrative access. It is intended for the owner’s personal profiles and synthetic test data, not for workplace profiles or sharing with other people. The project needs verified per-agent, per-scope authorization before recommending shared or work use. See [architecture and access limits](architecture.md#límites-de-acceso).
 
+## Add the skill
+
+The connection gives your agent the memory tools. The skill teaches it when to use them: search before guessing, save only what you approve, and never store secrets.
+
+```sh
+npx skills add David-Matos-Salvador/universal-context
+```
+
+The [skills installer](https://github.com/vercel-labs/skills) asks which agents to install it for, including Codex, Antigravity, Gemini CLI, Cursor, and Hermes. It sends anonymous usage data; set `DISABLE_TELEMETRY=1` to turn that off.
+
+Claude Code users do not need this step: the plugin below already includes the skill.
+
 ## Claude Code
 
 Install the [Universal Context plugin](../plugins/universal-context/README.md). It asks for your server's address and key, keeps the key in Claude Code's credential store, and adds a skill for searching and saving notes.
 
 If you do not have a server yet, see [Run your own server](self-host.md).
+
+## Google Antigravity
+
+The Antigravity app, CLI, and IDE share one MCP configuration. With your key in the `UNIVERSAL_CONTEXT_TOKEN` environment variable, run:
+
+```sh
+agy mcp add --type http \
+  -H "Authorization: Bearer $UNIVERSAL_CONTEXT_TOKEN" \
+  universal-context https://YOUR_HOST/mcp
+```
+
+This writes the key as plain text in `~/.gemini/config/mcp_config.json`. Do not commit or share that file.
+
+Official guide: [Antigravity MCP](https://antigravity.google/docs/mcp).
+
+## Gemini CLI
+
+```sh
+gemini mcp add --scope user --transport http \
+  --header "Authorization: Bearer $UNIVERSAL_CONTEXT_TOKEN" \
+  universal-context https://YOUR_HOST/mcp
+```
+
+This writes the key as plain text in `~/.gemini/settings.json`. Do not commit or share that file. Check the connection with `gemini mcp list`.
+
+Official guide: [Gemini CLI MCP servers](https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md).
 
 ## Codex CLI and IDE
 

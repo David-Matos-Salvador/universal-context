@@ -21,14 +21,14 @@ The first start downloads a language model, so it can take a few minutes. The se
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:18780/api/health
 ```
 
-## Connect Claude Code
+## Connect your agent
 
-Install and configure the [plugin](../plugins/universal-context/README.md) with:
+For Claude Code, install and configure the [plugin](../plugins/universal-context/README.md) with:
 
 - **Server URL:** `http://127.0.0.1:18780/mcp`
 - **API key:** the value after `MCP_API_KEY=` in `deploy/.env.selfhost`
 
-For Hermes and other clients, see [Connect an MCP client](connecting-clients.md).
+For Antigravity, Gemini CLI, Codex, Hermes, and other clients, see [Connect an MCP client](connecting-clients.md).
 
 ## Use it from other devices
 

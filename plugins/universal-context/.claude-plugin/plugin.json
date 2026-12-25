@@ -1,7 +1,7 @@
 {
   "name": "universal-context",
-  "version": "0.1.0",
-  "description": "Connect Claude Code to your own Universal Context memory server, and save only what you approve.",
+  "version": "0.1.1",
+  "description": "Shared long-term memory across AI agents. Connects Claude Code to your own Universal Context MCP server and saves only what you approve.",
   "author": {
     "name": "David Matos Salvador",
     "url": "https://github.com/David-Matos-Salvador"
@@ -11,8 +11,11 @@
   "keywords": [
     "memory",
     "mcp",
-    "context",
-    "self-hosted"
+    "shared-memory",
+    "long-term-memory",
+    "ai-agents",
+    "self-hosted",
+    "context"
   ],
   "userConfig": {
     "server_url": {
@@ -29,5 +32,6 @@
       "sensitive": true,
       "required": true
     }
-  }
+  },
+  "license": "MIT"
 }
